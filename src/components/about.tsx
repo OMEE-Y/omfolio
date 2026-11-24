@@ -1,29 +1,27 @@
-"use client";
 
 import React from "react";
 
-
 export default function AboutSection() {
   return (
-    <div className="mt-14">
-       <h1 className="font-instrument text-3xl font-weight:400 text-zinc-900 dark:text-white mb-2 tracking-tighter">
-  about 
-</h1>
-      <div className="space-y-5 text-[15.5px] sm:text-[16px] leading-7 sm:leading-8 max-w-2xl text-zinc-700 dark:text-zinc-300">
-  <p>
-   I'm <strong>Om Yewale</strong> a developer living in Mumbai, India
-  </p>
+    <section className="max-w-2xl space-y-5 text-[15.5px] leading-7 text-zinc-700 sm:text-[16px] sm:leading-8 dark:text-zinc-300">
+      <p>
+        I&apos;m a <strong>Full Stack Developer</strong> based in Mumbai, India.
+      </p>
 
+      <p>
+        I build web apps with <strong>TypeScript</strong>, <strong>React.js</strong>, <strong>Node.js</strong>, and <strong>Express.js</strong>.
+      </p>
 
-  <p>
-    My main tech stack is <strong>Next.js</strong> for frontend  with <strong>Tailwind CSS</strong> for styling,
-   For  backend  <strong>Express.js</strong>, and databases like <strong>MongoDB</strong> or <strong>MySQL</strong>
-  </p>
+      <p>
+        Currently learning <strong>Java</strong> and <strong>Spring Boot</strong> for backend
+        development, while exploring <strong>Cloud </strong>and <strong>Applied AI</strong>.
+      </p>
 
-  <p>
-          In my free time, I learn about <strong>Java</strong> ecosystem for mastering <strong>Spring Boot</strong> and read some books or tech blogs
-        </p>
-</div>
-    </div>
+      <p>
+        Actively open to <strong>Backend Developer</strong> roles.
+      </p>
+
+   
+    </section>
   );
 }

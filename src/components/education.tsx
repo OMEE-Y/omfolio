@@ -15,6 +15,7 @@ export default function EducationPage() {
       <h2 className="font-instrument text-3xl font-normal tracking-tight text-zinc-900 dark:text-zinc-100">
         education
       </h2>
+       <hr className="my-5 border-zinc-200 dark:border-zinc-800" />
 
       <div className="space-y-4">
         {educationData.map((item, index) => (
@@ -26,8 +27,7 @@ export default function EducationPage() {
                   alt={item.institute}
                   width={36}
                   height={36}
-                  style={{ width: "auto", height: "auto" }}
-                  className="h-9 w-9 rounded object-contain shrink-0"
+                  className="h-9 w-9 rounded object-contain shrink-0 aspect-square"
                 />
               )}
 

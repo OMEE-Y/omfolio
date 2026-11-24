@@ -1,24 +1,13 @@
 "use client";
 
 import { useState, useMemo } from "react";
-import { X } from "@phosphor-icons/react";
 
-function calculateAge(dateOfBirth: string) {
-  const birth = new Date(dateOfBirth);
-  const today = new Date();
 
-  const hasBirthdayPassed =
-    today.getMonth() > birth.getMonth() ||
-    (today.getMonth() === birth.getMonth() &&
-      today.getDate() >= birth.getDate());
 
-  return today.getFullYear() - birth.getFullYear() - (hasBirthdayPassed ? 0 : 1);
-}
 
 export default function Header() {
   const [open, setOpen] = useState(false);
 
-  const age = useMemo(() => calculateAge("2006-11-25"), []);
 
   return (
     <>
@@ -28,9 +17,7 @@ export default function Header() {
             Om Yewale
           </h1>
 
-          <p className="text-sm text-black/70 dark:text-white/70 -mt-0.5 font-medium ml-0.5">
-            {age} y/o • developer from India
-          </p>
+          
         </div>
 
       <div

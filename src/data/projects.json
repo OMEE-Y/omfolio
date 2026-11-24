@@ -1,39 +1,19 @@
 [
   {
-    "title": "Links Vault",
-    "description": "A digital notebook to store and organize web links. Built with MongoDB for data storage and JWT for user authentication.",
-    "github": "https://github.com/OMEE-Y/secondbrain-link-vault-",
-    "live": "https://secondbrain-link-vault.vercel.app/",
-    "skills": [
-      { "name": "Next.js" },
-      { "name": "Tailwindcss" },
-      { "name": "Express" },
-      { "name": "Node.js" },
-      { "name": "MongoDB" },
-      { "name": "JWT" }
-    ]
-  },
-  {
-    "title": "Wallhavencli",
-    "description": "A command-line tool to search for and download wallpapers from wallhaven.cc directly inside the terminal.",
-    "github": "https://github.com/OMEE-Y/wallhavencli",
+    "title": "OMY",
+    "description": "A local AI coding agent with CLI and Telegram interfaces, powered by Groq. Executes terminal commands, handles coding tasks, and enables AI-assisted development through natural language.",
+    "github": "https://github.com/OMEE-Y/omy",
     "live": "",
     "skills": [
-      { "name": "Java" }
+      { "name": "TypeScript" },
+      { "name": "Node.js" },
+      { "name": "Groq API" },
+      { "name": "CLI Development" }
     ]
   },
   {
-    "title": "Setup Dodo",
-    "description": "A command-line tool that automatically adds Dodo Payments setup into Next.js, Express, or Better-Auth projects.",
-    "github": "https://github.com/OMEE-Y/setup-dodo",
-    "live": "https://www.npmjs.com/package/setup-dodo",
-    "skills": [
-      { "name": "Javascript" }
-    ]
-  },
-  {
-    "title": "DocRAG Chatbot",
-    "description": "An AI chatbot that lets you upload documents and ask questions about them. It reads the files locally and uses Groq to answer based on the text.",
+    "title": "DocRAG",
+    "description": "A document-based RAG chatbot that processes uploaded files and uses retrieval-augmented generation to answer questions grounded in document content.",
     "github": "https://github.com/OMEE-Y/DocRAG",
     "live": "",
     "skills": [
@@ -41,7 +21,31 @@
       { "name": "Node.js" },
       { "name": "Express" },
       { "name": "Groq API" },
-      { "name": "Multer" }
+      { "name": "RAG" }
+    ]
+  },
+  {
+    "title": "Setup Dodo",
+    "description": "A Node.js CLI tool that scaffolds Dodo Payments integration in existing projects with a single command, reducing manual setup.",
+    "github": "https://github.com/OMEE-Y/setup-dodo",
+    "live": "https://www.npmjs.com/package/setup-dodo",
+    "skills": [
+      { "name": "JavaScript" },
+      { "name": "Node.js" },
+      { "name": "CLI Development" }
+    ]
+  },
+  {
+    "title": "Links Vault",
+    "description": "A full-stack link management application built with the MERN stack, allowing users to store and organize links through a web interface.",
+    "github": "https://github.com/OMEE-Y/secondbrain-link-vault-",
+    "live": "https://secondbrain-link-vault.vercel.app/",
+    "skills": [
+      { "name": "React" },
+      { "name": "Node.js" },
+      { "name": "Express" },
+      { "name": "MongoDB"
+      }
     ]
   }
 ]
