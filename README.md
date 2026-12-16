@@ -30,9 +30,6 @@ npm install
 npm run dev
 ```
 
-##  Connect With Me
 
-* GitHub: https://github.com/OMEE-Y
-* Twitter: https://x.com/omee_y
 
 
