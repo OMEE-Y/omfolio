@@ -1,7 +1,9 @@
+
 import type { Metadata } from "next";
 import { Inter, Instrument_Serif } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
+import Script from "next/script";
 import "./globals.css";
 
 const inter = Inter({
@@ -9,7 +11,6 @@ const inter = Inter({
   subsets: ["latin"],
   display: "swap",
 });
-
 
 const instrumentSerif = Instrument_Serif({
   variable: "--font-instrument",
@@ -91,6 +92,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
+      data-scroll-behavior="smooth"
       suppressHydrationWarning
       className={`${inter.variable} ${instrumentSerif.variable}`}
     >
@@ -117,6 +119,12 @@ export default function RootLayout({
       </head>
       <body className="font-sans antialiased bg-background text-foreground transition-colors duration-200">
         {children}
+
+        <Script
+          src="https://platform.x.com/widgets.js"
+          strategy="afterInteractive"
+        />
+
         <Analytics />
         <SpeedInsights />
       </body>
