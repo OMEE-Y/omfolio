@@ -13,9 +13,39 @@ interface PRItem {
 
 const USERNAME = "OMEE-Y";
 const BLOCKED_ORGS = new Set(["zero-to-mastery", "voss-labs"]);
-const API_URL = `https://api.github.com/search/issues?q=${encodeURIComponent(
+const GITHUB_SEARCH_URL = `https://api.github.com/search/issues?q=${encodeURIComponent(
   `type:pr is:merged author:${USERNAME}`
 )}&sort=updated&per_page=100`;
+
+function normalizeItems(items: unknown[]): PRItem[] {
+  return items
+    .map((raw: any) => {
+      const repo = String(raw?.repository_url ?? "").replace(
+        "https://api.github.com/repos/",
+        ""
+      );
+      const org = repo.split("/")[0] ?? "";
+      return {
+        id: Number(raw?.id),
+        title: String(raw?.title ?? ""),
+        html_url: String(raw?.html_url ?? ""),
+        repo,
+        org,
+        dateStr: raw?.closed_at
+          ? new Date(raw.closed_at).toLocaleDateString("en-US", {
+              month: "short",
+              day: "numeric",
+            })
+          : "",
+      };
+    })
+    .filter(
+      (pr: PRItem) =>
+        Boolean(pr.id) &&
+        Boolean(pr.org) &&
+        !BLOCKED_ORGS.has(pr.org.toLowerCase())
+    );
+}
 
 const OrgAvatar = ({ org, className }: { org: string; className: string }) => (
   <img
@@ -24,6 +54,7 @@ const OrgAvatar = ({ org, className }: { org: string; className: string }) => (
     className={className}
     loading="lazy"
     onError={(e) => {
+      e.currentTarget.onerror = null;
       e.currentTarget.src = `https://github.com/identicons/${org}.png`;
     }}
   />
@@ -31,33 +62,46 @@ const OrgAvatar = ({ org, className }: { org: string; className: string }) => (
 
 export default function OSSSection() {
   const [prs, setPrs] = useState<PRItem[] | null>(null);
-  const [error, setError] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
     const ac = new AbortController();
-    fetch(API_URL, { cache: "force-cache", signal: ac.signal })
-      .then((res) => (res.ok ? res.json() : Promise.reject()))
-      .then(({ items = [] }) => {
-        setPrs(
-          items
-            .map((item: any) => {
-              const repo = item.repository_url.replace("https://api.github.com/repos/", "");
-              return {
-                id: item.id,
-                title: item.title,
-                html_url: item.html_url,
-                repo,
-                org: repo.split("/")[0],
-                dateStr: item.closed_at
-                  ? new Date(item.closed_at).toLocaleDateString("en-US", { month: "short", day: "numeric" })
-                  : "",
-              };
-            })
-            .filter((pr: PRItem) => !BLOCKED_ORGS.has(pr.org.toLowerCase()))
-        );
-      })
-      .catch((err) => err?.name !== "AbortError" && setError(true));
 
+    async function loadContributions() {
+      try {
+        const res = await fetch("/api/oss", {
+          cache: "no-store",
+          signal: ac.signal,
+        });
+        if (res.ok) {
+          const data = await res.json();
+          if (Array.isArray(data?.prs)) {
+            setPrs(data.prs);
+            return;
+          }
+        }
+      } catch (err: any) {
+        if (err?.name === "AbortError") return;
+      }
+
+      try {
+        const ghRes = await fetch(GITHUB_SEARCH_URL, {
+          cache: "no-store",
+          signal: ac.signal,
+        });
+        if (!ghRes.ok) {
+          throw new Error(`GitHub status ${ghRes.status}`);
+        }
+        const ghData = await ghRes.json();
+        setPrs(normalizeItems(Array.isArray(ghData?.items) ? ghData.items : []));
+      } catch (err: any) {
+        if (err?.name !== "AbortError") {
+          setError(err instanceof Error ? err.message : "Fetch failed");
+        }
+      }
+    }
+
+    loadContributions();
     return () => ac.abort();
   }, []);
 
@@ -81,10 +125,16 @@ export default function OSSSection() {
 
       {error ? (
         <p className="font-mono text-xs text-zinc-400">
-          Unable to fetch contributions. View on{" "}
-          <a href={`https://github.com/${USERNAME}`} className="underline hover:text-zinc-600 dark:hover:text-zinc-300" target="_blank" rel="noreferrer">
+          Unable to fetch contributions ({error}). View on{" "}
+          <a
+            href={`https://github.com/${USERNAME}`}
+            className="underline hover:text-zinc-600 dark:hover:text-zinc-300"
+            target="_blank"
+            rel="noreferrer"
+          >
             GitHub
-          </a>.
+          </a>
+          .
         </p>
       ) : !prs ? (
         <div className="space-y-3">
@@ -101,7 +151,10 @@ export default function OSSSection() {
                 rel="noreferrer"
                 className="inline-flex items-center gap-2 text-xs font-medium text-zinc-900 hover:underline dark:text-zinc-100"
               >
-                <OrgAvatar org={org} className="h-5 w-5 rounded bg-zinc-100 object-cover dark:bg-zinc-800" />
+                <OrgAvatar
+                  org={org}
+                  className="h-5 w-5 rounded bg-zinc-100 object-cover dark:bg-zinc-800"
+                />
                 <span>{org}</span>
               </a>
 
@@ -120,7 +173,9 @@ export default function OSSSection() {
                         {pr.repo.split("/")[1]}
                       </span>
                     </div>
-                    <span className="shrink-0 font-mono text-[11px] text-zinc-400 dark:text-zinc-500">{pr.dateStr}</span>
+                    <span className="shrink-0 font-mono text-[11px] text-zinc-400 dark:text-zinc-500">
+                      {pr.dateStr}
+                    </span>
                   </a>
                 ))}
               </div>
